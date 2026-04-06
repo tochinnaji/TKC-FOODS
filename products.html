@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TKC Foods | Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="products">
+    <header class="site-shell page-header">
+      <nav class="topbar">
+        <a class="brand brand-link" href="index.html">
+          <span class="brand-mark">TKC</span>
+          <div>
+            <p class="eyebrow">Freshly baked daily</p>
+            <h1>TKC Foods</h1>
+          </div>
+        </a>
+        <div class="topbar-actions icon-nav">
+          <a class="icon-link" href="index.html" aria-label="Home">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 11.5L12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8.5Z" />
+              </svg>
+            </span>
+            <span>Home</span>
+          </a>
+          <a class="icon-link active" href="products.html" aria-label="Products">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z" />
+                <path d="M8 9h8M8 12h8M8 15h5" />
+              </svg>
+            </span>
+            <span>Products</span>
+          </a>
+          <a class="icon-link" href="cart.html" aria-label="Cart">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h2l2.2 9.2A1 1 0 0 0 8.2 15H18a1 1 0 0 0 1-.8L21 8H7" />
+                <circle cx="9" cy="19" r="1.6" />
+                <circle cx="17" cy="19" r="1.6" />
+              </svg>
+            </span>
+            <span>Cart</span>
+            <strong class="nav-count" id="cart-count">0</strong>
+          </a>
+          <a class="icon-link" href="checkout.html" aria-label="Checkout">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 4h9l3 3v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" />
+                <path d="M15 4v4h4M8 12h8M8 16h5" />
+              </svg>
+            </span>
+            <span>Checkout</span>
+          </a>
+        </div>
+      </nav>
+
+      <section class="page-intro">
+        <p class="eyebrow">Products page</p>
+        <h2>Choose from the bakery shelf</h2>
+        <p class="section-copy">
+          Browse every loaf, check the price, and add what you want before heading to the cart.
+        </p>
+      </section>
+    </header>
+
+    <main class="site-shell">
+      <section class="products-section">
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
