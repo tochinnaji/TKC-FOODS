@@ -54,6 +54,8 @@ const checkoutForm = document.getElementById("checkout-form");
 const breadTypeEl = document.getElementById("o-prod");
 const quantityEl = document.getElementById("o-qty");
 const whatsappNumber = "2348000000000";
+const menuToggle = document.querySelector(".menu-toggle");
+const mobileMenu = document.querySelector("[data-mobile-menu]");
 
 function getField(name) {
   return checkoutForm?.elements.namedItem(name);
@@ -549,12 +551,33 @@ function bindCheckoutForm() {
   });
 }
 
+function bindMobileMenu() {
+  if (!(menuToggle instanceof HTMLElement) || !(mobileMenu instanceof HTMLElement)) {
+    return;
+  }
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mobileMenu.classList.toggle("is-open");
+    menuToggle.classList.toggle("is-open", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("is-open");
+      menuToggle.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
 renderProducts();
 renderCartPages();
 updateCartCount();
 bindProductEvents();
 bindCartEvents();
 bindCheckoutForm();
+bindMobileMenu();
 
 if (breadTypeEl || quantityEl) {
   const syncManualPreview = () => {
