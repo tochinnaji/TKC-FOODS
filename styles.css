@@ -769,10 +769,42 @@ footer {
   overflow: hidden;
 }
 
+.product-image-frame {
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(111, 57, 182, 0.42), rgba(202, 162, 77, 0.4));
+}
+
 .product-card img {
+  width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: linear-gradient(135deg, rgba(111, 57, 182, 0.42), rgba(202, 162, 77, 0.4));
+  object-position: center;
+  transform: scale(1.14);
+  transition: transform 200ms ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.18);
+}
+
+.product-card img.img-butter {
+  object-position: center 45%;
+  transform: scale(1.22);
+}
+
+.product-card img.img-sardine {
+  object-position: center 48%;
+  transform: scale(1.28);
+}
+
+.product-card img.img-coconut {
+  object-position: center 42%;
+  transform: scale(1.2);
+}
+
+.product-card img.img-banana {
+  object-position: center 38%;
+  transform: scale(1.24);
 }
 
 .product-card-body {

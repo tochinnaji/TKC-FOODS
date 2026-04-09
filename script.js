@@ -4,6 +4,7 @@ const products = [
     name: "Butter Bread & Loaves",
     price: 3500,
     image: "images/butter-bread.webp",
+    imageClass: "img-butter",
     badge: "Best seller",
     description:
       "A soft everyday loaf with a rich buttery finish, great for breakfast and family meals.",
@@ -13,6 +14,7 @@ const products = [
     name: "Sardine Bread",
     price: 4200,
     image: "images/sardine-bread.webp",
+    imageClass: "img-sardine",
     badge: "Savory pick",
     description:
       "A savory bread packed with satisfying sardine flavor for customers who want something filling.",
@@ -22,6 +24,7 @@ const products = [
     name: "Coconut Bread",
     price: 4000,
     image: "images/coconut-bread.webp",
+    imageClass: "img-coconut",
     badge: "Sweet choice",
     description:
       "A sweet and fragrant loaf baked with coconut notes and a tender golden crumb.",
@@ -31,6 +34,7 @@ const products = [
     name: "Banana Bread",
     price: 4500,
     image: "images/banana-bread.jpg",
+    imageClass: "img-banana",
     badge: "Premium loaf",
     description:
       "A moist banana loaf with a bakery-style texture that works as a snack or dessert option.",
@@ -241,7 +245,9 @@ function updateCartCount() {
 function createProductCard(product) {
   return `
     <article class="product-card">
-      <img src="${product.image}" alt="${product.name}" />
+      <div class="product-image-frame">
+        <img class="${product.imageClass}" src="${product.image}" alt="${product.name}" />
+      </div>
       <div class="product-card-body">
         <div class="product-card-header">
           <div>
