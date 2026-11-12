@@ -13,6 +13,8 @@ const projectDirectory = path.dirname(fileURLToPath(import.meta.url))
 app.use(express.json({ limit: '100kb' }))
 app.use(express.static(projectDirectory))
 
+app.get('/api/health', (_req, res) => res.json({ ok: true }))
+
 app.post('/api/orders', async (req, res) => {
   const { orderNumber, items, total, currency, createdAt } = req.body
   if (!orderNumber || !Array.isArray(items) || !items.length || !Number.isFinite(Number(total))) {

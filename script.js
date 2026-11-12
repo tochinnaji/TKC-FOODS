@@ -471,7 +471,7 @@ function bindCheckoutForm() {
     return;
   }
 
-  checkoutForm.addEventListener("submit", async (event) => {
+  checkoutForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const items = getCartEntries();
@@ -510,25 +510,20 @@ function bindCheckoutForm() {
       ? items.map((item) => ({ name: item.name, quantity: item.quantity, unitPrice: item.price }))
       : [{ name: manualBread, quantity: manualQuantity, unitPrice: manualProduct.price }];
 
-    orderMessageEl.textContent = "Recording your order...";
-    try {
-      const response = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          orderNumber,
-          items: webhookItems,
-          total,
-          currency: "NGN",
-          createdAt: new Date().toISOString(),
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to record this order.");
-    } catch (error) {
-      orderMessageEl.textContent = error.message || "Unable to record this order. Please try again.";
-      return;
-    }
+    // A Webhookly outage must not prevent TKC from accepting an order.
+    void fetch("/api/orders", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        orderNumber,
+        items: webhookItems,
+        total,
+        currency: "NGN",
+        createdAt: new Date().toISOString(),
+      }),
+    }).then(async (response) => {
+      if (!response.ok) console.warn("Webhookly could not record this order:", await response.text());
+    }).catch((error) => console.warn("Webhookly request failed:", error));
 
     const orderLines = hasCartItems
       ? items.map((item) => `${item.quantity} x ${escapeHtml(item.name)}`).join(", ")
