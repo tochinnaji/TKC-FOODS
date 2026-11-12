@@ -471,7 +471,7 @@ function bindCheckoutForm() {
     return;
   }
 
-  checkoutForm.addEventListener("submit", (event) => {
+  checkoutForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const items = getCartEntries();
@@ -505,6 +505,30 @@ function bindCheckoutForm() {
 
     const total = (hasCartItems ? cartSubtotal : manualSubtotal) + deliveryFee;
     const orderNumber = `TKC-${Date.now().toString().slice(-6)}`;
+
+    const webhookItems = hasCartItems
+      ? items.map((item) => ({ name: item.name, quantity: item.quantity, unitPrice: item.price }))
+      : [{ name: manualBread, quantity: manualQuantity, unitPrice: manualProduct.price }];
+
+    orderMessageEl.textContent = "Recording your order...";
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          orderNumber,
+          items: webhookItems,
+          total,
+          currency: "NGN",
+          createdAt: new Date().toISOString(),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to record this order.");
+    } catch (error) {
+      orderMessageEl.textContent = error.message || "Unable to record this order. Please try again.";
+      return;
+    }
 
     const orderLines = hasCartItems
       ? items.map((item) => `${item.quantity} x ${escapeHtml(item.name)}`).join(", ")
